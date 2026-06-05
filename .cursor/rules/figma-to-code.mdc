@@ -1,0 +1,42 @@
+---
+description: 从 Figma 原型生成前端页面时的产品/主题约定
+alwaysApply: true
+---
+
+# Figma 原型 → 前端代码:生成约定
+
+本项目把 Figma 设计稿生成为 React + antd 6 代码。生成任何页面/界面前,遵守以下规则。
+
+## 1. 先确认产品(强制)
+
+存在多套产品,每套用不同主题色:`polaris`(Polaris)、`tiandao`(TianDao)。
+
+- 生成页面前,**必须确认目标产品**。
+- 如果用户没有明确说是哪个产品,**先询问**("这个页面是 TianDao 还是 Polaris?"),不要擅自假设或默认。
+
+## 2. 组件库共用,仅切主题色
+
+- 所有产品**共用同一套组件库**(antd 6 + 项目封装组件),不因产品换组件。
+- 产品差异**只体现在主题色**上,通过主题切换实现,不要为不同产品硬编码不同组件。
+
+## 3. 主题必须走 token 基座
+
+- 主题色等设计 token 的单一数据源在 `src/theme/`(`tokens.ts` / `index.ts`),源头是 Figma Variables 导出的 `Theme/*.tokens.json`。
+- 用 `getAntdTheme(brand)` 生成 antd 主题并包在 `ConfigProvider` 外层:
+
+```tsx
+import { getAntdTheme, type BrandKey } from './theme';
+
+const brand: BrandKey = 'tiandao'; // 由用户确认的产品决定
+<ConfigProvider theme={getAntdTheme(brand)}>{/* 页面 */}</ConfigProvider>
+```
+
+- **禁止**在页面里硬编码色值 / 圆角 / 阴影(如 `#1677ff`)。需要新 token 时,加到 `src/theme/tokens.ts`,不要散落在组件里。
+
+## 4. Token 使用
+
+设计 token 已全部从 Figma 同步:颜色、圆角(`radius`)、间距(`spacing`)、文字(`fontFamily`/`typography`)、阴影(`shadow`)。
+
+- 文字两套字体:正文/中文用 `fontFamily.text`(方正兰亭黑),数字/拉丁用 `fontFamily.figure`(MiSans)。字阶取 `typography`(h1–footnote)。
+- 阴影取 `shadow`(card / overlay / buttonPrimary 等),不要手写 box-shadow 数值。
+- 任何色值、圆角、间距、字号、行高、阴影都必须引用 `src/theme/tokens.ts`,禁止在页面/组件里写死。

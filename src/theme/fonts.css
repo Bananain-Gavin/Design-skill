@@ -1,0 +1,22 @@
+/**
+ * 方正兰亭黑(FZLanTingHeiS)—— 正文/中文(对应 fontFamily.text)
+ * 商业字体:需将授权的字体文件放入 public/fonts/。
+ * 文件就位前,文本会按 fontFamily.text 的栈回退到 PingFang SC / 微软雅黑,页面不受影响。
+ *
+ * MiSans(数字/拉丁,fontFamily.figure)在 main.tsx 中按需 import 包内 CSS。
+ */
+@font-face {
+  font-family: 'FZLanTingHeiS';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/FZLanTingHeiS-R-GB.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'FZLanTingHeiS';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/FZLanTingHeiS-DB-GB.woff2') format('woff2');
+}
